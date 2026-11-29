@@ -2169,7 +2169,7 @@ html.page-leaving body{
   width:100% !important;
   height:100%;
   object-fit:cover;
-  object-position:50% 16%;
+  object-position:50% 46%;
   transform:none !important;
   filter:none !important;
   mix-blend-mode:normal !important;
@@ -3296,7 +3296,14 @@ html.page-leaving body{
   }
 }
 
-/* ---------- Home photo: keep the face beside the hanging ID card ---------- */
+/* ---------- Home photo ---------- */
+/* the restored shoulder widens the image to the right; anchoring on the original photo's
+   centre (543px of 1313px) keeps the face where it was */
+#home .profile{
+  transform:translateX(-41.36%);
+}
+
+/* keep the face beside the hanging ID card */
 @media (min-width: 721px) and (max-width: 1000px) and (orientation: portrait) {
   #home .profile{
     left:calc(50% + 11vw);

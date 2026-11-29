@@ -752,6 +752,13 @@ function startIntro() {
     html.classList.add('page-entering');
     finish();
     requestAnimationFrame(() => showSection(returnTo.id, true));
+    // late fonts can change the page height: land again, unless the visitor has moved on
+    let moved = false;
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t => window.addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
+    const reland = () => { if (!moved) showSection(returnTo.id, true); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(reland));
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => requestAnimationFrame(reland));
+    window.addEventListener('load', () => requestAnimationFrame(reland), { once: true });
     return;
   }
   window.scrollTo(0, 0);
