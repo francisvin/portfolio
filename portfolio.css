@@ -78,6 +78,7 @@ height:100svh;
 position:absolute;
 left:50%;
 bottom:0;
+width:auto;
 height:104%;
 z-index:-1;
 transform: translateX(-50%) scale(1) rotateY(0deg);
@@ -1769,6 +1770,15 @@ margin:20px;
 }
 
 /* page-to-page transition (e.g. into the Design Gallery) */
+@keyframes pageEnter{
+  from{ opacity:0; }
+}
+
+/* opacity only: a transform would detach the fixed navigation while it plays */
+html.page-entering body{
+  animation:pageEnter 0.6s cubic-bezier(.2,.8,.2,1) backwards;
+}
+
 html.page-leaving body{
   opacity:0;
   transform:scale(0.985);
@@ -3283,5 +3293,23 @@ html.page-leaving body{
   .contact-stage{
     padding-top:40px;
     gap:16px;
+  }
+}
+
+/* ---------- Home photo: keep the face beside the hanging ID card ---------- */
+@media (min-width: 721px) and (max-width: 1000px) and (orientation: portrait) {
+  #home .profile{
+    left:calc(50% + 11vw);
+    height:88%;
+  }
+}
+
+@media (max-width: 720px) and (orientation: portrait) {
+  #home .profile{
+    left:calc(max(var(--phone-card) / 2 + 14px, 26vw) + var(--phone-card) / 2 + 6px - 14.5vh);
+    left:calc(max(var(--phone-card) / 2 + 14px, 26vw) + var(--phone-card) / 2 + 6px - 14.5svh);
+    height:92%;
+    max-width:none;
+    transform:none;
   }
 }

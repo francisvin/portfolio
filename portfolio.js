@@ -1,4 +1,4 @@
-const characterImage = 'img/Bleach (side).png';
+const characterImage = 'img/Me with black suit (no background).webp';
 document.querySelectorAll('.profile').forEach(profileImage => {
   profileImage.src = characterImage;
 });
@@ -16,31 +16,32 @@ const phoneLandscapeQuery = window.matchMedia('(max-height: 500px) and (max-widt
 
 /* ---------- Navigation (sections now scroll; nav scrolls to them) ---------- */
 
-function showSection(section) {
+function showSection(section, instant = false) {
   const target = document.getElementById(section);
   if (!target) return;
-  if (phoneQuery.matches) {
-    // land exactly on the section: its zoom-in transform would shift both scrollIntoView
-    // and the snap position, so snapping pauses until the scroll has arrived
-    const root = document.documentElement;
-    const release = () => {
-      window.removeEventListener('scrollend', arrived);
-      window.removeEventListener('touchstart', release);
-      clearTimeout(showSection.timer);
-      root.style.scrollSnapType = '';
-    };
-    // a scrollend left over from an earlier swipe must not end the pause early
-    const arrived = () => { if (Math.abs(window.scrollY - target.offsetTop) < 3) release(); };
-    if (showSection.release) showSection.release();
-    showSection.release = release;
-    root.style.scrollSnapType = 'none';
-    window.addEventListener('scrollend', arrived);
-    window.addEventListener('touchstart', release, { passive: true }); // the visitor takes over
-    showSection.timer = setTimeout(release, 2500); // browsers without scrollend
-    window.scrollTo({ top: target.offsetTop, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    return;
-  }
-  target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+  // land exactly on the section: its zoom-in transform would shift both scrollIntoView
+  // and the snap position, so snapping pauses until the scroll has arrived
+  const root = document.documentElement;
+  const release = () => {
+    window.removeEventListener('scrollend', arrived);
+    ['touchstart', 'wheel'].forEach(t => window.removeEventListener(t, release));
+    clearTimeout(showSection.timer);
+    root.style.scrollSnapType = '';
+  };
+  // a scrollend left over from an earlier swipe must not end the pause early
+  // and snapping resumes only once the zoom transform of the final position is applied
+  const arrived = () => {
+    const end = Math.min(target.offsetTop, root.scrollHeight - window.innerHeight);
+    if (Math.abs(window.scrollY - end) > 2) return;
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (showSection.release === release) release(); }));
+  };
+  if (showSection.release) showSection.release();
+  showSection.release = release;
+  root.style.scrollSnapType = 'none';
+  window.addEventListener('scrollend', arrived);
+  ['touchstart', 'wheel'].forEach(t => window.addEventListener(t, release, { passive: true })); // the visitor takes over
+  showSection.timer = setTimeout(release, 2500); // browsers without scrollend
+  window.scrollTo({ top: target.offsetTop, behavior: instant ? 'instant' : prefersReducedMotion ? 'auto' : 'smooth' });
 }
 
 const navItems = document.querySelectorAll('nav li[data-section]');
@@ -748,8 +749,9 @@ function startIntro() {
   // returning to a section (e.g. from the Design Gallery): go straight there, no intro
   const returnTo = location.hash && document.getElementById(location.hash.slice(1));
   if (returnTo) {
+    html.classList.add('page-entering');
     finish();
-    requestAnimationFrame(() => returnTo.scrollIntoView({ block: 'start' }));
+    requestAnimationFrame(() => showSection(returnTo.id, true));
     return;
   }
   window.scrollTo(0, 0);
