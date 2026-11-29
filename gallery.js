@@ -78,7 +78,7 @@
     const box = viewer.getBoundingClientRect();
     const vw = box.width || document.documentElement.clientWidth;
     const vh = box.height || document.documentElement.clientHeight;
-    const pad = vw < 640 ? 16 : 56;
+    const pad = vw < 640 || (vh <= 500 && vw <= 1000 && matchMedia('(pointer: coarse)').matches) ? 16 : 56;
     const maxW = vw - pad * 2, maxH = vh - pad * 2;
     const s = Math.min(maxW / natW, maxH / natH, 1.6);
     const w = natW * s, h = natH * s;

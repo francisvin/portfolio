@@ -10,11 +10,36 @@ if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
 
+/* phones only (portrait, or a short touch screen in landscape) — matches the CSS queries */
+const phoneQuery = window.matchMedia('(max-width: 720px), (max-height: 500px) and (max-width: 1000px) and (pointer: coarse)');
+const phoneLandscapeQuery = window.matchMedia('(max-height: 500px) and (max-width: 1000px) and (orientation: landscape) and (pointer: coarse)');
+
 /* ---------- Navigation (sections now scroll; nav scrolls to them) ---------- */
 
 function showSection(section) {
   const target = document.getElementById(section);
   if (!target) return;
+  if (phoneQuery.matches) {
+    // land exactly on the section: its zoom-in transform would shift both scrollIntoView
+    // and the snap position, so snapping pauses until the scroll has arrived
+    const root = document.documentElement;
+    const release = () => {
+      window.removeEventListener('scrollend', arrived);
+      window.removeEventListener('touchstart', release);
+      clearTimeout(showSection.timer);
+      root.style.scrollSnapType = '';
+    };
+    // a scrollend left over from an earlier swipe must not end the pause early
+    const arrived = () => { if (Math.abs(window.scrollY - target.offsetTop) < 3) release(); };
+    if (showSection.release) showSection.release();
+    showSection.release = release;
+    root.style.scrollSnapType = 'none';
+    window.addEventListener('scrollend', arrived);
+    window.addEventListener('touchstart', release, { passive: true }); // the visitor takes over
+    showSection.timer = setTimeout(release, 2500); // browsers without scrollend
+    window.scrollTo({ top: target.offsetTop, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    return;
+  }
   target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
 }
 
@@ -165,6 +190,7 @@ function initIdCard() {
     const mobile = W < 720;
     anchor.x = mobile ? Math.max(zoneW / 2 + 14, W * 0.26) : Math.max(zoneW / 2 + 24, W * 0.17);
     L = Math.max(110, Math.min(260, H * (mobile ? 0.14 : 0.24)));
+    if (phoneLandscapeQuery.matches) L = Math.max(8, Math.min(H * 0.13, H - zoneW * 1.874 - 24)); // keep the whole card on screen
   }
 
   function toLocal(event) {
@@ -277,7 +303,8 @@ function initIdCard() {
     if (!dragging || event.pointerId !== pointerId) return;
     dragging = false;
     zone.classList.remove('is-dragging');
-    if (moved < 6) flip();
+    // a cancelled touch is the browser taking over to scroll, not a tap
+    if (moved < 6 && event.type !== 'pointercancel') flip();
   };
   card.addEventListener('pointerup', release);
   card.addEventListener('pointercancel', release);
@@ -492,6 +519,8 @@ function initPixelverse(designs) {
   function measure() {
     const w = stage.clientWidth;
     size = w < 600 ? Math.min(250, w * 0.62) : w < 900 ? 290 : 340;
+    if (phoneLandscapeQuery.matches) size = Math.max(196, Math.min(size, (window.innerHeight - 150) / 1.25));
+    else if (w < 600) size = Math.min(250, w * 0.72); // room for the text on the card backs
     radius = curveRadius(size, size * 0.05);
     stage.style.setProperty('--item', `${size}px`);
     stage.style.perspective = `${Math.round(radius * 3)}px`;
@@ -512,6 +541,8 @@ function initPixelverse(designs) {
       node.style.transform = curveTransform(off, radius, size, stretch);
       node.style.zIndex = String(100 - Math.round(a * 10));
       node.style.opacity = fade.toFixed(3);
+      // phones: skip drawing cards that are fully faded out
+      node.style.visibility = phoneQuery.matches && fade === 0 ? 'hidden' : '';
       node.style.pointerEvents = fade < 0.3 ? 'none' : 'auto';
       node.style.filter = near > 0.98 ? 'none' : `brightness(${(0.84 + 0.16 * near).toFixed(3)})`;
       node.classList.toggle('is-active', Math.abs(off) < 0.5);

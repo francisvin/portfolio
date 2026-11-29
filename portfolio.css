@@ -2551,3 +2551,737 @@ html.page-leaving body{
     transition-duration:0.01s;
   }
 }
+
+/* ==========================================================================
+   MOBILE REFINEMENTS — phones (portrait, and landscape on touch screens) and
+   the About cards on tablets. Nothing here applies to desktop widths.
+   ========================================================================== */
+
+/* after a tap, touch browsers keep :hover on the tapped item; don't show it as active */
+@media (hover: none) {
+  nav li:hover:not(.active){
+    color:inherit;
+  }
+}
+
+/* tablets: the three About cards share the available width instead of being cut off */
+@media (min-width: 721px) and (max-width: 1000px) {
+  .stack-card{
+    flex:0 1 310px;
+    min-width:0;
+    padding:24px 22px;
+  }
+
+  .stack-quote{
+    font-size:1.15rem;
+  }
+}
+
+/* ---------- phones, portrait ---------- */
+@media (max-width: 720px) {
+  #home{
+    --phone-card:150px;
+    --phone-card:clamp(150px, min(50vw, 24svh), 200px);
+  }
+
+  /* navigation: full-height tap targets on a solid bar, so content never shows through */
+  nav{
+    top:0;
+    background:rgba(244,244,244,0.95);
+    box-shadow:0 1px 0 rgba(0,0,0,0.05);
+  }
+
+  nav ul{
+    gap:0;
+    margin:0;
+    padding:0;
+  }
+
+  nav li{
+    display:flex;
+    align-items:center;
+    min-height:48px;
+    padding:0 8px;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  /* the ID card still swings sideways and flips; vertical swipes scroll the page */
+  .id-card{
+    touch-action:pan-y;
+  }
+
+  .id-card-zone{
+    --card-w:var(--phone-card);
+  }
+
+  .lanyard-strap{
+    stroke-width:calc(var(--phone-card) * 0.27);
+  }
+
+  /* pop-ups: keep the scroll inside, and text clear of the close button */
+  .me-resume-box,
+  .design-detail-view,
+  .design-library-grid,
+  .carousel-back{
+    overscroll-behavior:contain;
+  }
+
+  .resume-modal-panel{
+    box-sizing:border-box;
+    padding-top:68px;
+  }
+
+  .me-resume-box{
+    padding-top:4px;
+  }
+
+  .back-to-designs{
+    min-height:44px;
+    padding:0 8px 0 0;
+  }
+
+  .lightbox-close{
+    width:44px;
+    height:44px;
+  }
+
+  /* carousel card backs: the button always stays reachable */
+  .carousel-back{
+    gap:6px;
+    padding:14px 14px 0;
+    touch-action:pan-y;
+  }
+
+  .carousel-back .viewer-kicker{
+    font-size:0.62rem;
+  }
+
+  .carousel-back-title{
+    font-size:0.98rem;
+  }
+
+  .carousel-back-desc{
+    font-size:0.78rem;
+    line-height:1.45;
+  }
+
+  .carousel-back-meta{
+    font-size:0.7rem;
+    opacity:0.75;
+  }
+
+  .carousel-open{
+    position:sticky;
+    bottom:12px;
+    flex:0 0 auto;
+    min-height:40px;
+    margin-bottom:12px;
+    padding:0 16px;
+    font-size:0.76rem;
+  }
+
+  .carousel-arrow{
+    flex:0 0 44px;
+  }
+
+  .pixelverse-all,
+  .bizcard-btn,
+  .contact-socials .social-list > *{
+    min-height:44px;
+    box-sizing:border-box;
+  }
+
+  .stack-label{
+    font-size:0.66rem;
+    line-height:1.6;
+  }
+
+  .about-kicker,
+  .tools-num{
+    font-size:0.72rem;
+  }
+
+  /* speech bubble always starts below the hanging card */
+  .home-copy-right{
+    top:calc(max(110px, 14vh) + var(--phone-card) * 1.874 + 22px);
+    top:calc(max(110px, 14svh) + var(--phone-card) * 1.874 + 22px);
+  }
+
+  /* ID card text sized with the card; every row of the back is shown */
+  .id-face{
+    padding:calc(var(--phone-card) * 0.15) 12px 10px;
+  }
+
+  .id-head,
+  .id-back .id-head{
+    gap:3px;
+    padding-bottom:5px;
+    margin-bottom:5px;
+  }
+
+  .id-school{
+    font-size:max(8.5px, calc(var(--phone-card) * 0.047));
+    letter-spacing:0.06em;
+  }
+
+  .id-kicker,
+  .id-back .id-kicker{
+    font-size:max(7px, calc(var(--phone-card) * 0.039));
+    letter-spacing:0.04em;
+  }
+
+  .id-label{
+    font-size:8.5px;
+    margin-top:3px;
+  }
+
+  .id-value{
+    font-size:max(9.5px, calc(var(--phone-card) * 0.056));
+  }
+
+  .id-barcode{
+    height:14px;
+  }
+
+  .id-details{
+    gap:2px;
+  }
+
+  .id-details div,
+  .id-details div:nth-child(4){
+    display:flex;
+    gap:0;
+    padding-bottom:2px;
+  }
+
+  .id-details dt{
+    font-size:8px;
+    line-height:1.25;
+    letter-spacing:0.1em;
+    opacity:0.7;
+  }
+
+  .id-details dd{
+    font-size:max(9px, calc(var(--phone-card) * 0.052));
+    line-height:1.2;
+  }
+
+  .id-sign{
+    font-size:0.85rem;
+    line-height:1.1;
+  }
+
+  .id-signature .id-label{
+    font-size:8px;
+    letter-spacing:0.04em;
+    margin-top:1px;
+  }
+
+  .tools-pop{
+    padding-left:16px;
+    padding-right:16px;
+  }
+
+  .carousel-controls{
+    gap:10px;
+    width:100%;
+    padding:0 12px;
+    box-sizing:border-box;
+  }
+
+  /* email card: readable text and finger-sized links */
+  .bizcard{
+    width:min(92vw, 420px);
+    aspect-ratio:1.42;
+  }
+
+  .bizcard-close{
+    right:0;
+  }
+
+  .bizcard-role{
+    font-size:0.8rem;
+  }
+
+  .bizcard-mail{
+    font-size:0.82rem;
+  }
+
+  .bizcard-hint{
+    font-size:0.66rem;
+    letter-spacing:0.06em;
+    opacity:0.6;
+  }
+
+  .bizcard-kicker{
+    font-size:0.66rem;
+  }
+
+  .bizcard-back,
+  .bizcard-list{
+    gap:0;
+  }
+
+  .bizcard-list li{
+    grid-template-columns:74px 1fr;
+    align-items:center;
+    padding:0;
+    min-height:34px;
+    font-size:0.8rem;
+    line-height:1.3;
+  }
+
+  .bizcard-list span{
+    font-size:0.64rem;
+    letter-spacing:0.06em;
+    opacity:0.7;
+  }
+
+  .bizcard-list a{
+    position:relative;
+  }
+
+  /* invisible padding: a 40px-tall touch area without changing the look */
+  .bizcard-list a::after{
+    content:'';
+    position:absolute;
+    inset:-9px -12px;
+  }
+
+  .bizcard-tag{
+    font-size:0.72rem;
+  }
+
+  .bizcard-btn{
+    padding:11px 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .bizcard{
+    aspect-ratio:1.26;
+  }
+}
+
+/* small phones: the ID card is at its narrowest, so its contents tighten up to fit */
+@media (max-width: 720px) and (max-height: 700px), (max-width: 340px) {
+  .id-face{
+    padding:calc(var(--phone-card) * 0.135) 8px 7px;
+    gap:1px;
+  }
+
+  .id-head,
+  .id-back .id-head{
+    gap:2px;
+    padding-bottom:3px;
+    margin-bottom:3px;
+  }
+
+  .id-school{
+    font-size:8px;
+    letter-spacing:0;
+  }
+
+  .id-kicker,
+  .id-back .id-kicker{
+    font-size:6.5px;
+    letter-spacing:0;
+  }
+
+  .id-photo{
+    width:calc(var(--card-w) * 0.27);
+    margin-bottom:0;
+  }
+
+  .id-value{
+    font-size:9px;
+    line-height:1.25;
+  }
+
+  .id-label{
+    margin-top:1px;
+  }
+
+  .id-barcode{
+    height:10px;
+  }
+
+  .id-details{
+    gap:1px;
+    margin:0;
+  }
+
+  .id-details div,
+  .id-details div:nth-child(4){
+    padding-bottom:1px;
+  }
+
+  .id-details dt{
+    font-size:7.5px;
+    line-height:1.15;
+  }
+
+  .id-details dd{
+    font-size:9px;
+    line-height:1.15;
+  }
+
+  .id-sign{
+    font-size:0.7rem;
+  }
+
+  .id-signature .id-label{
+    font-size:7.5px;
+    letter-spacing:0;
+    margin-top:0;
+  }
+}
+
+/* ---------- phones, landscape (short touch screens wider than 720px included) ---------- */
+@media (max-height: 500px) and (max-width: 1000px) and (orientation: landscape) and (pointer: coarse) {
+  #home{
+    --phone-card:150px;
+    --phone-card:clamp(150px, 40svh, 170px);
+  }
+
+  /* navigation: full-height tap targets on a solid bar, so content never shows through */
+  nav{
+    top:0;
+    background:rgba(244,244,244,0.95);
+    box-shadow:0 1px 0 rgba(0,0,0,0.05);
+  }
+
+  nav ul{
+    gap:0;
+    margin:0;
+    padding:0;
+  }
+
+  nav li{
+    display:flex;
+    align-items:center;
+    min-height:48px;
+    padding:0 8px;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  /* the ID card still swings sideways and flips; vertical swipes scroll the page */
+  .id-card{
+    touch-action:pan-y;
+  }
+
+  .id-card-zone{
+    --card-w:var(--phone-card);
+  }
+
+  .lanyard-strap{
+    stroke-width:calc(var(--phone-card) * 0.27);
+  }
+
+  /* pop-ups: keep the scroll inside, and text clear of the close button */
+  .me-resume-box,
+  .design-detail-view,
+  .design-library-grid,
+  .carousel-back{
+    overscroll-behavior:contain;
+  }
+
+  .resume-modal-panel{
+    box-sizing:border-box;
+    padding-top:68px;
+  }
+
+  .me-resume-box{
+    padding-top:4px;
+  }
+
+  .back-to-designs{
+    min-height:44px;
+    padding:0 8px 0 0;
+  }
+
+  .lightbox-close{
+    width:44px;
+    height:44px;
+  }
+
+  /* carousel card backs: the button always stays reachable */
+  .carousel-back{
+    gap:6px;
+    padding:14px 14px 0;
+    touch-action:pan-y;
+  }
+
+  .carousel-back .viewer-kicker{
+    font-size:0.62rem;
+  }
+
+  .carousel-back-title{
+    font-size:0.98rem;
+  }
+
+  .carousel-back-desc{
+    font-size:0.78rem;
+    line-height:1.45;
+  }
+
+  .carousel-back-meta{
+    font-size:0.7rem;
+    opacity:0.75;
+  }
+
+  .carousel-open{
+    position:sticky;
+    bottom:12px;
+    flex:0 0 auto;
+    min-height:40px;
+    margin-bottom:12px;
+    padding:0 16px;
+    font-size:0.76rem;
+  }
+
+  .carousel-arrow{
+    flex:0 0 44px;
+  }
+
+  .pixelverse-all,
+  .bizcard-btn,
+  .contact-socials .social-list > *{
+    min-height:44px;
+    box-sizing:border-box;
+  }
+
+  .stack-label{
+    font-size:0.66rem;
+    line-height:1.6;
+  }
+
+  .about-kicker,
+  .tools-num{
+    font-size:0.72rem;
+  }
+
+  nav ul{
+    gap:12px;
+    font-size:0.88rem;
+  }
+
+  /* leave room for the navigation bar */
+  #home .profile{
+    height:92%;
+  }
+
+  .scroll-cue{
+    display:none;
+  }
+
+  .home-copy-right{
+    left:auto;
+    right:4%;
+    top:64px;
+    width:auto;
+  }
+
+  .home-bubble{
+    width:180px;
+    height:180px;
+    min-width:0;
+    min-height:0;
+  }
+
+  .home-tagline{
+    font-size:0.72rem;
+  }
+
+  .id-face{
+    padding:calc(var(--phone-card) * 0.15) 10px 8px;
+    gap:2px;
+  }
+
+  .id-head,
+  .id-back .id-head{
+    gap:2px;
+    padding-bottom:4px;
+    margin-bottom:4px;
+  }
+
+  .id-school{
+    font-size:8px;
+    letter-spacing:0.04em;
+  }
+
+  .id-kicker,
+  .id-back .id-kicker{
+    font-size:6.5px;
+    letter-spacing:0.02em;
+  }
+
+  .id-photo{
+    width:calc(var(--card-w) * 0.34);
+    margin-bottom:1px;
+  }
+
+  .id-name-front{
+    font-size:0.92rem;
+  }
+
+  .id-label{
+    font-size:8px;
+    margin-top:2px;
+  }
+
+  .id-value{
+    font-size:9.5px;
+  }
+
+  .id-barcode{
+    height:12px;
+  }
+
+  .id-details{
+    gap:1px;
+  }
+
+  .id-details div{
+    gap:0;
+    padding-bottom:1px;
+  }
+
+  .id-details dt{
+    font-size:8px;
+    line-height:1.2;
+    letter-spacing:0.08em;
+    opacity:0.7;
+  }
+
+  .id-details dd{
+    font-size:9px;
+    line-height:1.15;
+  }
+
+  .id-sign{
+    font-size:0.75rem;
+    line-height:1.1;
+  }
+
+  .id-signature .id-label{
+    font-size:7.5px;
+    letter-spacing:0.02em;
+    margin-top:0;
+  }
+
+  .about-sub{
+    padding-top:76px;
+    padding-bottom:40px;
+  }
+
+  .stack-card{
+    flex:0 1 310px;
+    min-width:0;
+    min-height:170px;
+    padding:18px 18px 16px;
+    font-size:0.88rem;
+  }
+
+  .stack-quote{
+    font-size:1.05rem;
+  }
+
+  .pixelverse{
+    gap:10px;
+    padding:54px 0 24px;
+  }
+
+  .carousel-back{
+    gap:3px;
+    padding:10px 12px 0;
+  }
+
+  .carousel-back .viewer-kicker{
+    font-size:0.56rem;
+  }
+
+  .carousel-back-title{
+    font-size:0.86rem;
+  }
+
+  .carousel-back-desc{
+    font-size:0.72rem;
+    line-height:1.35;
+  }
+
+  .carousel-back-meta{
+    padding-top:4px;
+    font-size:0.66rem;
+    line-height:1.3;
+  }
+
+  .carousel-open{
+    bottom:8px;
+    margin-bottom:8px;
+  }
+
+  .carousel-stage{
+    height:calc(var(--item) * 1.4);
+  }
+
+  .resume-modal-panel{
+    height:94vh;
+    padding-top:56px;
+  }
+
+  .resume-close{
+    top:6px;
+    width:44px;
+    height:44px;
+  }
+
+  .lightbox-panel{
+    padding:10px 18px;
+  }
+
+  .design-detail-view{
+    min-height:0;
+    max-height:84vh;
+    overflow:auto;
+    gap:20px;
+    padding:0 10px 6px;
+  }
+
+  .design-detail-media img{
+    max-height:62vh;
+  }
+
+  .bizcard{
+    width:min(400px, 88vw, 108vh);
+  }
+
+  .bizcard-wrap{
+    gap:14px;
+  }
+
+  .bizcard-list li{
+    font-size:0.8rem;
+  }
+
+  .bizcard-list span,
+  .bizcard-hint{
+    font-size:0.66rem;
+    letter-spacing:0.06em;
+  }
+
+  .bizcard-list a{
+    position:relative;
+  }
+
+  .bizcard-list a::after{
+    content:'';
+    position:absolute;
+    inset:-8px -12px;
+  }
+
+  .contact-stage{
+    padding-top:40px;
+    gap:16px;
+  }
+}

@@ -304,3 +304,53 @@ html.viewer-open body{
     transition-duration:0.01s;
   }
 }
+
+/* ---------- mobile refinements (phones, portrait and landscape) ---------- */
+
+@media (max-width: 640px), (max-height: 500px) and (max-width: 1000px) and (pointer: coarse){
+  .dg-back{
+    box-sizing:border-box;
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+  }
+
+  .dg-kicker,
+  .dg-count{
+    font-size:0.66rem;
+    letter-spacing:0.06em;
+  }
+
+  .dg-count{
+    opacity:0.7;
+    white-space:nowrap;
+  }
+}
+
+@media (max-width: 360px){
+  .dg-header{
+    gap:10px 8px;
+  }
+
+  .dg-back{
+    padding:8px 12px;
+    font-size:0.76rem;
+  }
+
+  .dg-count{
+    font-size:0.6rem;
+    letter-spacing:0;
+  }
+}
+
+/* short landscape screens: a slim header, and more room for the opened design */
+@media (max-height: 500px) and (max-width: 1000px) and (pointer: coarse){
+  .dg-header{
+    padding-top:6px;
+    padding-bottom:6px;
+  }
+
+  .dg-title h1{
+    font-size:1.05rem;
+  }
+}
